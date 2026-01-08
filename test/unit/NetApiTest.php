@@ -5,7 +5,7 @@ namespace Test\Unit;
 use RuntimeException;
 use InvalidArgumentException;
 use Test\TestCase;
-use phpseclib\Math\BigInteger as BigNumber;
+use phpseclib3\Math\BigInteger as BigNumber;
 
 class NetApiTest extends TestCase
 {
@@ -32,7 +32,7 @@ class NetApiTest extends TestCase
      * testVersion
      * 
      * @return void
-     */    
+     */
     public function testVersion()
     {
         $net = $this->net;
@@ -49,7 +49,7 @@ class NetApiTest extends TestCase
      * testPeerCount
      * 
      * @return void
-     */    
+     */
     public function testPeerCount()
     {
         $net = $this->net;
@@ -66,7 +66,7 @@ class NetApiTest extends TestCase
      * testListening
      * 
      * @return void
-     */    
+     */
     public function testListening()
     {
         $net = $this->net;
@@ -83,7 +83,7 @@ class NetApiTest extends TestCase
      * testPeerCountAsync
      * 
      * @return void
-     */    
+     */
     public function testPeerCountAsync()
     {
         $net = $this->net;

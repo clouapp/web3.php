@@ -8,7 +8,7 @@ use Web3\Contract;
 use Web3\Utils;
 use Web3\Contracts\Ethabi;
 use Web3\Formatters\IntegerFormatter;
-use phpseclib\Math\BigInteger as BigNumber;
+use phpseclib3\Math\BigInteger as BigNumber;
 
 class ContractTest extends TestCase
 {
@@ -1062,48 +1062,56 @@ class ContractTest extends TestCase
                 'test' => function ($value) {
                     return is_bool($value);
                 }
-            ], [
+            ],
+            [
                 'name' => 'getInteger',
                 'test' => function ($value) {
                     return ($value instanceof BigNumber);
                 }
-            ], [
+            ],
+            [
                 'name' => 'getBytes1',
                 'test' => function ($value) {
                     return Utils::isHex($value) && mb_strlen($value) === 4;
                 }
-            ], [
+            ],
+            [
                 'name' => 'getBytes32',
                 'test' => function ($value) {
                     return Utils::isHex($value) && mb_strlen($value) === 66;
                 }
-            ], [
+            ],
+            [
                 'name' => 'getBytesLong',
                 'test' => function ($value) {
                     return Utils::isHex($value);
                 }
-            ], [
+            ],
+            [
                 'name' => 'getDynamicData',
                 'test' => function ($value) {
                     return Utils::isHex($value);
                 }
-            ], [
+            ],
+            [
                 'name' => 'getDynamicDataMixedOne',
                 'test' => function ($value) {
                     return Utils::isHex($value);
                 }
-            ], [
+            ],
+            [
                 'name' => 'getDynamicDataMixedTwo',
                 'test' => function ($value) {
                     return Utils::isHex($value);
                 }
-            ], [
+            ],
+            [
                 'name' => 'getTwoBytes32',
                 'test' => function ($value) {
                     return Utils::isHex($value) && mb_strlen($value) === 66;
                 }
             ]
-          ];
+        ];
         $contractAddress = "";
 
         if (!isset($this->accounts[0])) {
@@ -1486,7 +1494,7 @@ class ContractTest extends TestCase
                         echo 'Error when call ' . $function['name'] . '. Message: ' . $err->getMessage() . "\n";
                         return;
                     }
-                    $this->assertEquals((string) $testNumber-1, $res[0]->toString());
+                    $this->assertEquals((string) $testNumber - 1, $res[0]->toString());
                 });
             });
         });
@@ -1626,9 +1634,15 @@ class ContractTest extends TestCase
             }
         });
         \React\Async\await(\React\Async\parallel([
-            function () use ($promise1) { return $promise1; },
-            function () use ($promise2) { return $promise2; },
-            function () use ($promise3) { return $promise3; },
+            function () use ($promise1) {
+                return $promise1;
+            },
+            function () use ($promise2) {
+                return $promise2;
+            },
+            function () use ($promise3) {
+                return $promise3;
+            },
         ]));
     }
 }
